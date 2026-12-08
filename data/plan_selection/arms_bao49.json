@@ -1,0 +1,372 @@
+[
+ {
+  "name": "default",
+  "gucs": {}
+ },
+ {
+  "name": "no_indexonlyscan",
+  "gucs": {
+   "enable_indexonlyscan": false
+  }
+ },
+ {
+  "name": "no_indexscan",
+  "gucs": {
+   "enable_indexscan": false
+  }
+ },
+ {
+  "name": "no_indexscan+indexonlyscan",
+  "gucs": {
+   "enable_indexscan": false,
+   "enable_indexonlyscan": false
+  }
+ },
+ {
+  "name": "no_seqscan",
+  "gucs": {
+   "enable_seqscan": false
+  }
+ },
+ {
+  "name": "no_seqscan+indexonlyscan",
+  "gucs": {
+   "enable_seqscan": false,
+   "enable_indexonlyscan": false
+  }
+ },
+ {
+  "name": "no_seqscan+indexscan",
+  "gucs": {
+   "enable_seqscan": false,
+   "enable_indexscan": false
+  }
+ },
+ {
+  "name": "no_nestloop",
+  "gucs": {
+   "enable_nestloop": false
+  }
+ },
+ {
+  "name": "no_nestloop+indexonlyscan",
+  "gucs": {
+   "enable_nestloop": false,
+   "enable_indexonlyscan": false
+  }
+ },
+ {
+  "name": "no_nestloop+indexscan",
+  "gucs": {
+   "enable_nestloop": false,
+   "enable_indexscan": false
+  }
+ },
+ {
+  "name": "no_nestloop+indexscan+indexonlyscan",
+  "gucs": {
+   "enable_nestloop": false,
+   "enable_indexscan": false,
+   "enable_indexonlyscan": false
+  }
+ },
+ {
+  "name": "no_nestloop+seqscan",
+  "gucs": {
+   "enable_nestloop": false,
+   "enable_seqscan": false
+  }
+ },
+ {
+  "name": "no_nestloop+seqscan+indexonlyscan",
+  "gucs": {
+   "enable_nestloop": false,
+   "enable_seqscan": false,
+   "enable_indexonlyscan": false
+  }
+ },
+ {
+  "name": "no_nestloop+seqscan+indexscan",
+  "gucs": {
+   "enable_nestloop": false,
+   "enable_seqscan": false,
+   "enable_indexscan": false
+  }
+ },
+ {
+  "name": "no_mergejoin",
+  "gucs": {
+   "enable_mergejoin": false
+  }
+ },
+ {
+  "name": "no_mergejoin+indexonlyscan",
+  "gucs": {
+   "enable_mergejoin": false,
+   "enable_indexonlyscan": false
+  }
+ },
+ {
+  "name": "no_mergejoin+indexscan",
+  "gucs": {
+   "enable_mergejoin": false,
+   "enable_indexscan": false
+  }
+ },
+ {
+  "name": "no_mergejoin+indexscan+indexonlyscan",
+  "gucs": {
+   "enable_mergejoin": false,
+   "enable_indexscan": false,
+   "enable_indexonlyscan": false
+  }
+ },
+ {
+  "name": "no_mergejoin+seqscan",
+  "gucs": {
+   "enable_mergejoin": false,
+   "enable_seqscan": false
+  }
+ },
+ {
+  "name": "no_mergejoin+seqscan+indexonlyscan",
+  "gucs": {
+   "enable_mergejoin": false,
+   "enable_seqscan": false,
+   "enable_indexonlyscan": false
+  }
+ },
+ {
+  "name": "no_mergejoin+seqscan+indexscan",
+  "gucs": {
+   "enable_mergejoin": false,
+   "enable_seqscan": false,
+   "enable_indexscan": false
+  }
+ },
+ {
+  "name": "no_mergejoin+nestloop",
+  "gucs": {
+   "enable_mergejoin": false,
+   "enable_nestloop": false
+  }
+ },
+ {
+  "name": "no_mergejoin+nestloop+indexonlyscan",
+  "gucs": {
+   "enable_mergejoin": false,
+   "enable_nestloop": false,
+   "enable_indexonlyscan": false
+  }
+ },
+ {
+  "name": "no_mergejoin+nestloop+indexscan",
+  "gucs": {
+   "enable_mergejoin": false,
+   "enable_nestloop": false,
+   "enable_indexscan": false
+  }
+ },
+ {
+  "name": "no_mergejoin+nestloop+indexscan+indexonlyscan",
+  "gucs": {
+   "enable_mergejoin": false,
+   "enable_nestloop": false,
+   "enable_indexscan": false,
+   "enable_indexonlyscan": false
+  }
+ },
+ {
+  "name": "no_mergejoin+nestloop+seqscan",
+  "gucs": {
+   "enable_mergejoin": false,
+   "enable_nestloop": false,
+   "enable_seqscan": false
+  }
+ },
+ {
+  "name": "no_mergejoin+nestloop+seqscan+indexonlyscan",
+  "gucs": {
+   "enable_mergejoin": false,
+   "enable_nestloop": false,
+   "enable_seqscan": false,
+   "enable_indexonlyscan": false
+  }
+ },
+ {
+  "name": "no_mergejoin+nestloop+seqscan+indexscan",
+  "gucs": {
+   "enable_mergejoin": false,
+   "enable_nestloop": false,
+   "enable_seqscan": false,
+   "enable_indexscan": false
+  }
+ },
+ {
+  "name": "no_hashjoin",
+  "gucs": {
+   "enable_hashjoin": false
+  }
+ },
+ {
+  "name": "no_hashjoin+indexonlyscan",
+  "gucs": {
+   "enable_hashjoin": false,
+   "enable_indexonlyscan": false
+  }
+ },
+ {
+  "name": "no_hashjoin+indexscan",
+  "gucs": {
+   "enable_hashjoin": false,
+   "enable_indexscan": false
+  }
+ },
+ {
+  "name": "no_hashjoin+indexscan+indexonlyscan",
+  "gucs": {
+   "enable_hashjoin": false,
+   "enable_indexscan": false,
+   "enable_indexonlyscan": false
+  }
+ },
+ {
+  "name": "no_hashjoin+seqscan",
+  "gucs": {
+   "enable_hashjoin": false,
+   "enable_seqscan": false
+  }
+ },
+ {
+  "name": "no_hashjoin+seqscan+indexonlyscan",
+  "gucs": {
+   "enable_hashjoin": false,
+   "enable_seqscan": false,
+   "enable_indexonlyscan": false
+  }
+ },
+ {
+  "name": "no_hashjoin+seqscan+indexscan",
+  "gucs": {
+   "enable_hashjoin": false,
+   "enable_seqscan": false,
+   "enable_indexscan": false
+  }
+ },
+ {
+  "name": "no_hashjoin+nestloop",
+  "gucs": {
+   "enable_hashjoin": false,
+   "enable_nestloop": false
+  }
+ },
+ {
+  "name": "no_hashjoin+nestloop+indexonlyscan",
+  "gucs": {
+   "enable_hashjoin": false,
+   "enable_nestloop": false,
+   "enable_indexonlyscan": false
+  }
+ },
+ {
+  "name": "no_hashjoin+nestloop+indexscan",
+  "gucs": {
+   "enable_hashjoin": false,
+   "enable_nestloop": false,
+   "enable_indexscan": false
+  }
+ },
+ {
+  "name": "no_hashjoin+nestloop+indexscan+indexonlyscan",
+  "gucs": {
+   "enable_hashjoin": false,
+   "enable_nestloop": false,
+   "enable_indexscan": false,
+   "enable_indexonlyscan": false
+  }
+ },
+ {
+  "name": "no_hashjoin+nestloop+seqscan",
+  "gucs": {
+   "enable_hashjoin": false,
+   "enable_nestloop": false,
+   "enable_seqscan": false
+  }
+ },
+ {
+  "name": "no_hashjoin+nestloop+seqscan+indexonlyscan",
+  "gucs": {
+   "enable_hashjoin": false,
+   "enable_nestloop": false,
+   "enable_seqscan": false,
+   "enable_indexonlyscan": false
+  }
+ },
+ {
+  "name": "no_hashjoin+nestloop+seqscan+indexscan",
+  "gucs": {
+   "enable_hashjoin": false,
+   "enable_nestloop": false,
+   "enable_seqscan": false,
+   "enable_indexscan": false
+  }
+ },
+ {
+  "name": "no_hashjoin+mergejoin",
+  "gucs": {
+   "enable_hashjoin": false,
+   "enable_mergejoin": false
+  }
+ },
+ {
+  "name": "no_hashjoin+mergejoin+indexonlyscan",
+  "gucs": {
+   "enable_hashjoin": false,
+   "enable_mergejoin": false,
+   "enable_indexonlyscan": false
+  }
+ },
+ {
+  "name": "no_hashjoin+mergejoin+indexscan",
+  "gucs": {
+   "enable_hashjoin": false,
+   "enable_mergejoin": false,
+   "enable_indexscan": false
+  }
+ },
+ {
+  "name": "no_hashjoin+mergejoin+indexscan+indexonlyscan",
+  "gucs": {
+   "enable_hashjoin": false,
+   "enable_mergejoin": false,
+   "enable_indexscan": false,
+   "enable_indexonlyscan": false
+  }
+ },
+ {
+  "name": "no_hashjoin+mergejoin+seqscan",
+  "gucs": {
+   "enable_hashjoin": false,
+   "enable_mergejoin": false,
+   "enable_seqscan": false
+  }
+ },
+ {
+  "name": "no_hashjoin+mergejoin+seqscan+indexonlyscan",
+  "gucs": {
+   "enable_hashjoin": false,
+   "enable_mergejoin": false,
+   "enable_seqscan": false,
+   "enable_indexonlyscan": false
+  }
+ },
+ {
+  "name": "no_hashjoin+mergejoin+seqscan+indexscan",
+  "gucs": {
+   "enable_hashjoin": false,
+   "enable_mergejoin": false,
+   "enable_seqscan": false,
+   "enable_indexscan": false
+  }
+ }
+]

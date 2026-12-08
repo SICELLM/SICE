@@ -1,0 +1,49 @@
+# Dependencies of the TPU backend (`--backend tpu`), installed on top of
+# requirements.txt (with the CPU build of PyTorch on a TPU VM). Python >= 3.12.
+jax[tpu]==0.11.2
+flax==0.12.12
+optax==0.2.9
+orbax-checkpoint==0.12.13
+# PyPI's google-tunix 0.1.8 requires jax<0.11.1, which Flax 0.12.12 cannot use
+# (it needs jax>=0.11.1), so pip cannot resolve the two together. This commit
+# (0.1.9, jax<0.12) is the one the tests in tests/sice_tpu pass with.
+google-tunix @ git+https://github.com/google/tunix@d6adddfb6efdbfa73632d01ff4cd8426c80d6a43
+# Tunix internals SICE relies on, to re-check before any Tunix upgrade:
+# - `PeftTrainer._save_last_checkpoint` and `._restored_custom_metadata`
+#   (private members; experiments/sice_tpu/trainer.py), and the legacy
+#   `with mesh:` context that `PeftTrainer` needs (deprecated in JAX 0.11.2);
+# - `PeftTrainer.jit_train_and_eval_step`, whose body
+#   `SiceTrainer.jit_train_and_eval_step` copies to donate the model to the
+#   train step too, and the members it uses: `create_train_step_fn`,
+#   `create_eval_step_fn`, `_shard_optimizer`, `_jitted_train_step_fn`,
+#   `_jitted_eval_step_fn`, `model`, `optimizer` and `grad_accumulator`
+#   (also `_train_step`'s argument names, which `donate_argnames` names);
+#   `PeftTrainer.train` calls it and reads `train_step.func.jitted_fn`;
+# - the other members that `SiceTrainer` overrides or reads:
+#   `_post_process_eval_step` (it moves each evaluation batch's predictions
+#   out of `_buffered_eval_metrics.additional_metrics`),
+#   `_post_process_train_step` (it logs an update's largest gradient norm,
+#   through `_buffered_train_metrics.additional_metrics`), the
+#   `_tqdm_train_metrics` property (an empty list: no metrics on the progress
+#   bar, whose re-averaging slows a run), `custom_checkpoint_metadata` (the run
+#   state in each saved checkpoint), `train_steps`, `training_hooks`,
+#   `_lora_enabled` and `checkpoint_manager` (`latest_step()`, and
+#   `save(step, model, optimizer, save_only_lora_params=, force=,
+#   custom_metadata=)` in `_save_last_checkpoint`);
+# - `models.qwen2.model.shard`, Tunix's activation constraint, which names
+#   the mesh's `tp` axis (tests/sice_tpu/sharding_test.py runs it without
+#   its CPU short-circuit);
+# - `models.safetensors_loader.load_and_create_model` (it must fail on a
+#   weight it leaves unfilled), `models.hf_mapping.parse_manifest` and
+#   `active_source_keys`, and the Qwen2 and Llama3 manifests
+#   (`models.{qwen2,llama3}.params.build_from_hf_manifest`), through which
+#   `sice_tpu.decoder` loads the decoders, and
+#   `models.hf_mapping.apply_host_manifest` (one manifest rule in host
+#   NumPy), through which `sice_tpu.decoder.name_table` maps an
+#   `--init_llm_from` state dict;
+# - the attributes of Tunix's decoder modules that
+#   `sice_tpu.decoder.DecoderEncoder` reads instead of calling their forward:
+#   `embedder.encode`, `layers[i].{input_layernorm,post_attention_layernorm}`
+#   `.{w,norm_eps}`, `layers[i].attn.{q,k,v,o}_proj` (`Einsum`s: `w` and
+#   `.shape`, which the LoRA adapters read), `layers[i].attn.{q,k,v}_bias`,
+#   `layers[i].mlp` and `final_norm.{w,norm_eps}`.
